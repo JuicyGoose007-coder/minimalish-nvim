@@ -5,7 +5,7 @@ vim.g.maplocalleader = " "
 -- Core Nvim configuration
 require("options")
 require("ui")
-require("statusline")
+-- require("statusline")
 require("autocmds")
 require("keymaps")
 
@@ -30,6 +30,7 @@ end
 
 vim.pack.add({
 	gh("sainnhe/gruvbox-material"),
+	gh("pisgahk/muted.nvim"),
 	{
 		src = gh("nvim-treesitter/nvim-treesitter"),
 		version = "main",
@@ -60,6 +61,7 @@ vim.pack.add({
 	gh("abecodes/tabout.nvim"),
 	gh("kevinhwang91/nvim-hlslens"),
 	gh("akinsho/bufferline.nvim"),
+	gh("nvim-lualine/lualine.nvim"),
 	{ src = "https://codeberg.org/comfysage/jamjar.nvim" },
 })
 
@@ -86,6 +88,7 @@ require("plugins.snacks")
 require("plugins.tiny-inline-diagnostic")
 require("plugins.jamjar")
 require("plugins.bufferline")
+require("plugins.lualine")
 
 -- Lsp
 require("lsp")
