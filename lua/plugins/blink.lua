@@ -26,6 +26,25 @@ require("blink.cmp").setup({
 		},
 	},
 
+	-- The menu opens on its own for : commands, but not for / and ? search.
+	-- No preselect, so <CR> runs what was typed; arrows move the cursor.
+	cmdline = {
+		keymap = {
+			preset = "cmdline",
+			["<Right>"] = false,
+			["<Left>"] = false,
+		},
+		completion = {
+			list = { selection = { preselect = false } },
+			menu = {
+				auto_show = function()
+					return vim.fn.getcmdtype() == ":"
+				end,
+			},
+			ghost_text = { enabled = true },
+		},
+	},
+
 	signature = { enabled = true, window = { border = "rounded" } },
 
 	-- The multi-source merging that native completion could not do.

@@ -9,7 +9,22 @@ vim.keymap.set("n", "U", "<c-r>", { silent = true, desc = "Redo" })
 vim.keymap.set("n", "<leader>R", ":restart<cr>", { silent = true, desc = "Restart" })
 
 -- Pack update
-vim.keymap.set("n", "<leader>u", "<cmd>packupdate<cr>", { silent = true, desc = "Update Packages" })
+vim.keymap.set("n", "<leader>u", function()
+	vim.pack.update()
+end, { silent = true, desc = "Update Packages" })
+
+-- Browse undo history, including branches.
+vim.cmd.packadd("nvim.undotree")
+vim.keymap.set("n", "<leader>U", "<cmd>Undotree<cr>", { silent = true, desc = "Undo tree" })
+
+vim.keymap.set("n", "<leader>xx", function()
+	vim.diagnostic.setqflist()
+end, { desc = "Diagnostics (quickfix)" })
+vim.keymap.set("n", "<leader>xX", function()
+	vim.diagnostic.setloclist()
+end, { desc = "Diagnostics (location list)" })
+vim.keymap.set("n", "<leader>xq", "<cmd>copen<cr>", { desc = "Quickfix list" })
+vim.keymap.set("n", "<leader>xl", "<cmd>lopen<cr>", { desc = "Location list" })
 
 -- vim.ui.open returns (cmd, err): the handler is only known to have
 -- worked once it exits 0, so wait on it like Nvim's own gx does.
@@ -47,9 +62,8 @@ vim.keymap.set("n", "gx", function()
 	end
 end, { silent = true, desc = "Open URL, or file under cursor" })
 
--- Window moves are <C-w>h/j/k/l. Do NOT map <C-h/j/k/l>:
--- Herdr binds those as direct chords for pane focus and
--- they never reach nvim. Same for <C-b>, its prefix.
+-- tmux and vim-tmux-navigator share <C-h/j/k/l> for moving across
+-- panes and Neovim splits.
 
 -- Deletes feed the system clipboard now that clipboard=unnamedplus,
 -- so keep an explicit way to throw text away instead.

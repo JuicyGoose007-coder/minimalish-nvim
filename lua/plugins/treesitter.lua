@@ -3,6 +3,7 @@ require("nvim-treesitter").install({
 	"vim",
 	"vimdoc",
 	"query",
+	"comment",
 	"bash",
 	"zsh",
 	"python",
@@ -23,6 +24,9 @@ require("nvim-treesitter").install({
 	"tsx",
 	"html",
 	"css",
+	"vue",
+	"angular",
+	"php",
 	"diff",
 	"git_config",
 })

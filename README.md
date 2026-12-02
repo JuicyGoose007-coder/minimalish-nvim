@@ -2,17 +2,19 @@
 
 A Neovim config built on `vim.pack`. No plugin manager, no bootstrap script.
 
-Needs Neovim 0.13-dev.
+Needs Neovim 0.12 (stable).
 
 ## Dependencies
 
 ```sh
-paru -S --needed git fzf ripgrep tree-sitter-cli zoxide wl-clipboard \
+paru -S --needed git ripgrep fd tree-sitter-cli zoxide wl-clipboard lazygit \
   lua-language-server bash-language-server pyright ruff \
   typescript-language-server stylua shfmt prettier
 ```
 
-A Nerd Font is needed for icons. `zoxide` and `wl-clipboard` are optional.
+A Nerd Font is needed for icons. `zoxide`, `wl-clipboard` and `lazygit` are
+optional. `imagemagick` lets snacks.nvim show non-PNG images; inside tmux it
+also needs `set -g allow-passthrough on`.
 
 Language servers for the rest of the enabled languages. Skip any you don't
 use; a missing server just never attaches.
@@ -20,32 +22,44 @@ use; a missing server just never attaches.
 ```sh
 paru -S --needed gopls clang rust-analyzer jdk-openjdk jdtls csharp-ls \
   vscode-json-languageserver vscode-html-languageserver \
-  vscode-css-languageserver yaml-language-server marksman taplo-cli
+  vscode-css-languageserver yaml-language-server marksman taplo-cli \
+  php vue-language-server tailwindcss-language-server
+sudo npm i -g intelephense @angular/language-server
 ```
 
 ## Language servers
 
 Native `vim.lsp`, no nvim-lspconfig or Mason. Each server has a config in
 `lsp/<name>.lua` and is turned on in `lua/lsp.lua`. Servers come from the
-system package manager.
+system package manager or npm.
 
-| Language              | Server                |
-| --------------------- | --------------------- |
-| Lua                   | lua_ls                |
-| Bash                  | bashls                |
-| Python                | pyright + ruff        |
-| JS / TS               | ts_ls                 |
-| Go                    | gopls                 |
-| C / C++               | clangd                |
-| Rust                  | rust_analyzer         |
-| Java                  | jdtls                 |
-| C#                    | csharp_ls             |
-| JSON / YAML / TOML    | jsonls, yamlls, taplo |
-| HTML / CSS / Markdown | html, cssls, marksman |
+| Language              | Server                                    |
+| --------------------- | ----------------------------------------- |
+| Lua                   | lua_ls                                    |
+| Bash                  | bashls                                    |
+| Python                | pyright + ruff                            |
+| JS / TS               | ts_ls                                     |
+| Vue                   | vue_ls + ts_ls (`@vue/typescript-plugin`) |
+| Angular               | angularls                                 |
+| Tailwind              | tailwindcss                               |
+| PHP                   | intelephense                              |
+| Go                    | gopls                                     |
+| C / C++               | clangd                                    |
+| Rust                  | rust_analyzer                             |
+| Java                  | jdtls                                     |
+| C#                    | csharp_ls                                 |
+| JSON / YAML / TOML    | jsonls, yamlls, taplo                     |
+| HTML / CSS / Markdown | html, cssls, marksman                     |
 
 clangd needs a `compile_commands.json` (CMake:
 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`) or `compile_flags.txt` in the project.
-jdtls keeps a per-project index under `~/.cache/nvim/jdtls/`.
+jdtls keeps a per-project index under `~/.cache/nvim/jdtls/`, and
+`lsp/jdtls.lua` opens `jdt://` class files so `gd` works into the JDK.
+
+jsonls has schemas for `package.json` and `tsconfig*.json`. angularls only
+starts in projects with `angular.json` or `nx.json`; tailwindcss only starts
+inside a project. The Vue plugin path in `lsp/ts_ls.lua` matches Arch's
+`vue-language-server` package.
 
 To add a language: install the server, add `lsp/<name>.lua` with `cmd`,
 `filetypes` and `root_markers`, then add `<name>` to `vim.lsp.enable` in
@@ -72,81 +86,88 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 
 ## Plugins
 
-| Plugin                      |                                                |
-| --------------------------- | ---------------------------------------------- |
-| gruvbox-material            | colorscheme                                    |
-| nvim-treesitter             | syntax highlighting and code parsing           |
-| mini.icons                  | file and language icons                        |
-| mini.pairs                  | auto-close brackets and quotes                 |
-| mini.visits                 | harpoon-style file pinning and frecency        |
-| fzf-lua                     | fuzzy finder (files, grep, symbols, etc.)      |
-| mini.files                  | file explorer — edit directories as buffers    |
-| undotree                    | visual undo history                            |
-| gitsigns.nvim               | git hunk signs, stage, blame, diff             |
-| conform.nvim                | format-on-save (stylua, shfmt, prettier, etc.) |
-| blink.cmp                   | completion engine                              |
-| which-key.nvim              | keymap popup on leader press                   |
-| lazydev.nvim                | lua_ls support for neovim plugin APIs          |
-| snacks.nvim                 | dashboard, notifier, word refs, indent guides  |
-| trouble.nvim                | diagnostics, quickfix, symbols panel           |
-| flash.nvim                  | jump and treesitter-select motions             |
-| vim-tmux-navigator          | `<C-h/j/k/l>` pane switching with tmux         |
-| tiny-cmdline.nvim           | floating command line                          |
-| tiny-inline-diagnostic.nvim | diagnostics as inline messages                 |
-| treesj                      | split / join code blocks                       |
-| tabout.nvim                 | `<Tab>` jumps out of brackets and quotes       |
-| nvim-hlslens                | match count overlay on search                  |
+| Plugin                      |                                                       |
+| --------------------------- | ----------------------------------------------------- |
+| catppuccin                  | colorscheme (mocha)                                   |
+| nvim-treesitter             | syntax highlighting and code parsing                  |
+| mini.icons                  | file and language icons                               |
+| mini.pairs                  | auto-close brackets and quotes                        |
+| mini.visits                 | harpoon-style file pinning and frecency               |
+| mini.hipatterns             | hex colors shown in their color                       |
+| nvim-ts-autotag             | auto-close and auto-rename HTML / JSX / Vue tags      |
+| gitsigns.nvim               | git hunk signs, stage, blame, diff                    |
+| conform.nvim                | format-on-save (stylua, shfmt, prettier, etc.)        |
+| blink.cmp                   | completion engine, also for the `:` command line      |
+| which-key.nvim              | keymap popup on leader press                          |
+| lazydev.nvim                | lua_ls support for neovim plugin APIs                 |
+| snacks.nvim                 | picker, explorer, terminal, dashboard, notifier, more |
+| sidekick.nvim               | AI CLI in a split, send file / selection to it        |
+| vim-tmux-navigator          | `<C-h/j/k/l>` pane switching with tmux                |
+| tiny-cmdline.nvim           | centered floating command line                        |
+| tiny-inline-diagnostic.nvim | diagnostics as inline messages                        |
+| tabout.nvim                 | `<Tab>` jumps out of brackets and quotes              |
+| nvim-hlslens                | match count overlay on search                         |
+| bufferline.nvim             | buffer tabs                                           |
+| lualine.nvim                | statusline                                            |
+
+Built in instead of a plugin: undo tree (`nvim.undotree`), diagnostics lists
+(quickfix and location list), and treesitter selection (`an` / `in`).
 
 ## Keymaps
 
 Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 
-| Key                                        |                                                             |
-| ------------------------------------------ | ----------------------------------------------------------- |
-| `<leader>f`                                | find files                                                  |
-| `<leader>g`                                | live grep                                                   |
-| `<leader>*`                                | grep word under cursor                                      |
-| `<leader>/`                                | search this file                                            |
-| `<leader>z`                                | jump to project                                             |
-| `<leader>sb` `sr` `sh` `sk` `ss` `sd` `sl` | buffers, recent, help, keymaps, symbols, diagnostics, lines |
-| `<leader>sF` `sG`                          | files / grep from home                                      |
-| `<leader>e`                                | file explorer                                               |
-| `gx`                                       | open URL, or file under cursor                              |
-| `s` / `S`                                  | flash jump / treesitter select                              |
-| `<leader>1-4`                              | jump to pinned slot                                         |
-| `<leader>v1-4`                             | pin file to slot                                            |
-| `<leader>vd`                               | unpin current file                                          |
-| `<leader>vv` `vV`                          | visited files (project / everywhere)                        |
-| `]c` `[c`                                  | next / prev hunk                                            |
-| `<leader>hs` `hr` `hp` `hb` `hd`           | stage, reset, preview, blame, diff hunk                     |
-| `<leader>G`                                | lazygit                                                     |
-| `gd`                                       | go to definition                                            |
-| `]]` `[[`                                  | next / prev reference                                       |
-| `<leader>xx` `xX` `xq` `xl`                | diagnostics project, buffer, quickfix, loclist              |
-| `<leader>cs` `cf`                          | symbols, format                                             |
-| `<leader>m` `M`                            | split / join node, recursive                                |
-| `U` / `<leader>U`                          | redo / undo tree                                            |
-| `<A-j>` `<A-k>`                            | move line or selection                                      |
-| `<S-h>` `<S-l>`                            | prev / next buffer                                          |
-| `<leader>rw`                               | replace word under cursor                                   |
-| `<leader>D`                                | delete to void                                              |
-| `p` (visual)                               | paste without yanking the selection                         |
-| `Q` / `1Q` / `Q` (visual)                  | multicursor here / at every search match / on each line     |
-| `q=`                                       | toggle multicursor follow-mode                              |
-| `]C` `[C`                                  | next / prev multicursor                                     |
-| `<Esc>`                                    | clear search highlight and multicursors                     |
-| `<leader>u` `R`                            | update plugins, restart                                     |
-| `<leader>n` `N`                            | notification history, dismiss                               |
+| Key                                        |                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| `<leader>f`                                | find files                                                          |
+| `<leader>g`                                | live grep                                                           |
+| `<leader>*`                                | grep word under cursor                                              |
+| `<leader>/`                                | search this file                                                    |
+| `<leader>z`                                | jump to project                                                     |
+| `<leader>sb` `sr` `sh` `sk` `ss` `sd` `sl` | buffers, recent, help, keymaps, symbols, diagnostics, open buffers  |
+| `<leader>sF` `sG`                          | files / grep from home                                              |
+| `<leader>p`                                | registers                                                           |
+| `<leader>e`                                | file explorer                                                       |
+| `<C-Space>j`                               | toggle terminal                                                     |
+| `gx`                                       | open URL, or file under cursor                                      |
+| `<leader>1-4`                              | jump to pinned slot                                                 |
+| `<leader>v1-4`                             | pin file to slot                                                    |
+| `<leader>vd`                               | unpin current file                                                  |
+| `<leader>vv` `vV`                          | visited files (project / everywhere)                                |
+| `]c` `[c`                                  | next / prev hunk                                                    |
+| `<leader>hs` `hr` `hp` `hb` `hd`           | stage, reset, preview, blame, diff hunk                             |
+| `<leader>G`                                | lazygit                                                             |
+| `gd`                                       | go to definition                                                    |
+| `grn` `gra` `grr` `gri` `gO`               | rename, code action, references, implementation, symbols (built in) |
+| `]]` `[[`                                  | next / prev reference                                               |
+| `<leader>xx` `xX` `xq` `xl`                | diagnostics to quickfix / loclist, open quickfix / loclist          |
+| `<leader>cf`                               | format                                                              |
+| `<leader>aa` `as` `at` `af` `av` `ap`      | AI CLI: toggle, select, send this / file / selection, prompt        |
+| `van` then `an` / `in`                     | select code node, grow / shrink (built in)                          |
+| `U` / `<leader>U`                          | redo / undo tree                                                    |
+| `<A-j>` `<A-k>`                            | move line or selection                                              |
+| `<S-h>` `<S-l>`                            | prev / next buffer                                                  |
+| `<leader>bd` `bo`                          | delete buffer, delete other buffers                                 |
+| `<leader>rw`                               | replace word under cursor                                           |
+| `<leader>D`                                | delete to void                                                      |
+| `p` (visual)                               | paste without yanking the selection                                 |
+| `<Esc>`                                    | clear search highlight                                              |
+| `<leader>w` `q`                            | write, quit                                                         |
+| `<leader>u` `R`                            | update plugins, restart                                             |
+| `<leader>n` `N`                            | notification history, dismiss                                       |
 
 Completion is blink.cmp on the `default` preset: `<C-n>`/`<C-p>` move, `<C-y>`
 accepts, `<C-e>` takes the ghost text, `<C-g>` cancels. `<Tab>`/`<S-Tab>` are
-left to tabout.nvim for jumping out of brackets and quotes.
+left to tabout.nvim for jumping out of brackets and quotes. On the `:` command
+line the menu opens as you type; `/` and `?` search stay plain.
 
-`<C-h/j/k/l>` are used by vim-tmux-navigator for pane switching, which takes
-`<C-l>` from Nvim's multicursor clear; `<Esc>` does it instead.
+`<C-h/j/k/l>` are used by vim-tmux-navigator for moving between Nvim splits
+and tmux panes.
 
-In the file explorer, `l` opens a file and closes the explorer; `L` opens it
-and keeps the explorer up.
+In the file explorer, `l` / `h` open and close folders, `a` adds a file (end
+with `/` for a folder), `r` renames, `d` deletes, `c` / `m` copy and move,
+and `H` / `I` show hidden / ignored files.
 
 Some builtins are tweaked: `n` `N` `<C-d>` `<C-u>` recenter, `J` keeps the
-cursor in place, and a bare `j`/`k` moves by wrapped line.
+cursor in place, and a bare `j`/`k` moves by wrapped line. With
+`cmdheight=0`, pending keys and macro recording show in the statusline.

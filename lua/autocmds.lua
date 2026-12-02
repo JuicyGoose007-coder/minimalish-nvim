@@ -1,10 +1,10 @@
--- Highlight the affected region on yank and on put
-vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+-- Highlight the affected region on yank
+vim.api.nvim_create_autocmd({ "TextYankPost" }, {
 	group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
 	pattern = "*",
-	desc = "highlight region on yank and put",
+	desc = "highlight region on yank",
 	callback = function()
-		vim.hl.hl_op({ timeout = 200 })
+		vim.hl.on_yank({ timeout = 200 })
 	end,
 })
 

@@ -43,8 +43,12 @@ local function jump(slot)
 end
 
 for i = 1, SLOTS do
-	map("<leader>" .. i, function() jump(i) end, ("Jump to slot %d"):format(i))
-	map("<leader>v" .. i, function() pin(i) end, ("Pin file to slot %d"):format(i))
+	map("<leader>" .. i, function()
+		jump(i)
+	end, ("Jump to slot %d"):format(i))
+	map("<leader>v" .. i, function()
+		pin(i)
+	end, ("Pin file to slot %d"):format(i))
 end
 
 -- Unpin the current file from whichever slot holds it.
@@ -65,6 +69,10 @@ map("<leader>vd", function()
 end, "Unpin current file")
 
 -- Frecency-ranked visited files. select_path() goes through vim.ui.select,
--- which fzf-lua takes over via register_ui_select().
-map("<leader>vv", function() MiniVisits.select_path() end, "Visited files (project)")
-map("<leader>vV", function() MiniVisits.select_path("") end, "Visited files (everywhere)")
+-- which is provided by Snacks.picker.
+map("<leader>vv", function()
+	MiniVisits.select_path()
+end, "Visited files (project)")
+map("<leader>vV", function()
+	MiniVisits.select_path("")
+end, "Visited files (everywhere)")

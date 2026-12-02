@@ -2,7 +2,7 @@ require("which-key").setup({
 	preset = "modern",
 	delay = 0,
 	spec = {
-		{ "<leader>c", group = "code" },
+		{ "<leader>a", group = "ai" },
 		{ "<leader>h", group = "git hunk" },
 		{ "<leader>s", group = "search" },
 		{ "<leader>x", group = "diagnostics" },

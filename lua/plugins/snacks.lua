@@ -5,15 +5,19 @@ require("snacks").setup({
 	notifier = { enabled = true },
 	words = { enabled = true },
 	lazygit = { enabled = true },
+	explorer = { enabled = true },
+	picker = {
+		enabled = true,
+		ui_select = true,
+		sources = { explorer = { hidden = true } },
+	},
 
 	-- signcolumn=yes gives one slot, so a diagnostic sign hides the git sign on
 	-- the same line. This splits the gutter and puts git signs right of the number.
 	statuscolumn = { enabled = true },
 
-	-- Draws images in the terminal over kitty's graphics protocol, so an
-	-- opened image file shows the picture instead of the bytes. Nvim 0.13
-	-- has its own vim.ui.img, but it is PNG-only. Non-PNG formats go
-	-- through `magick`.
+	-- Displays image files using the Kitty graphics protocol.
+	-- Snacks uses ImageMagick to convert formats as needed.
 	image = { enabled = true },
 
 	indent = {
@@ -58,13 +62,13 @@ require("snacks").setup({
 					icon = " ",
 					key = "g",
 					desc = "Find Text",
-					action = ":lua Snacks.dashboard.pick('live_grep')",
+					action = ":lua Snacks.dashboard.pick('grep')",
 				},
 				{
 					icon = " ",
 					key = "r",
 					desc = "Recent Files",
-					action = ":lua Snacks.dashboard.pick('oldfiles')",
+					action = ":lua Snacks.dashboard.pick('recent')",
 				},
 				{
 					icon = " ",
@@ -82,7 +86,9 @@ require("snacks").setup({
 					icon = " ",
 					key = "u",
 					desc = "Update Packages",
-					action = ":packupdate",
+					action = function()
+						vim.pack.update()
+					end,
 				},
 				{
 					icon = " ",
@@ -98,6 +104,14 @@ require("snacks").setup({
 vim.keymap.set("n", "<leader>G", function()
 	Snacks.lazygit()
 end, { desc = "Lazygit" })
+
+vim.keymap.set("n", "<leader>e", function()
+	Snacks.explorer()
+end, { desc = "File explorer" })
+
+vim.keymap.set({ "n", "t" }, "<C-Space>j", function()
+	Snacks.terminal.toggle()
+end, { desc = "Toggle scratch terminal" })
 
 vim.keymap.set("n", "<leader>n", function()
 	Snacks.notifier.show_history()

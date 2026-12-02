@@ -13,6 +13,10 @@ vim.lsp.enable({
 	"yamlls",
 	"html",
 	"cssls",
+	"tailwindcss",
+	"angularls",
+	"vue_ls",
+	"intelephense",
 	"marksman",
 	"taplo",
 })
