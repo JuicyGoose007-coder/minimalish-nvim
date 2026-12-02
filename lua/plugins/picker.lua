@@ -19,7 +19,33 @@ map("<leader>sd", picker.diagnostics_buffer, "Diagnostics")
 map("<leader>ss", picker.lsp_symbols, "Symbols")
 map("<leader>sk", picker.keymaps, "Keymaps")
 map("<leader>sr", picker.recent, "Recent files")
-map("<leader>sl", picker.grep_buffers, "Search open buffers")
+-- Reads the loaded buffers themselves, so unsaved edits and unnamed
+-- buffers are searched too; grep_buffers only greps the files on disk.
+map("<leader>sl", function()
+	picker.pick({
+		title = "Lines in Open Buffers",
+		format = "file",
+		finder = function()
+			local items = {}
+			for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+				if vim.bo[buf].buflisted and vim.api.nvim_buf_is_loaded(buf) then
+					local name = vim.api.nvim_buf_get_name(buf)
+					local file = name ~= "" and name or "[No Name]"
+					for lnum, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+						items[#items + 1] = {
+							buf = buf,
+							file = file,
+							pos = { lnum, 0 },
+							line = line,
+							text = line,
+						}
+					end
+				end
+			end
+			return items
+		end,
+	})
+end, "Search open buffers")
 map("<leader>z", picker.zoxide, "Jump to project")
 map("<leader>sF", function()
 	picker.files({ cwd = vim.uv.os_homedir() })

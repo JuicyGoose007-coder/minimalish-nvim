@@ -23,7 +23,7 @@ use; a missing server just never attaches.
 paru -S --needed gopls clang rust-analyzer jdk-openjdk jdtls csharp-ls \
   vscode-json-languageserver vscode-html-languageserver \
   vscode-css-languageserver yaml-language-server marksman taplo-cli \
-  php vue-language-server tailwindcss-language-server
+  php npm vue-language-server tailwindcss-language-server
 sudo npm i -g intelephense @angular/language-server
 ```
 

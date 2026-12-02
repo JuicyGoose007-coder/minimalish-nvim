@@ -25,4 +25,11 @@ return {
 		".git",
 	},
 	workspace_required = true,
+	settings = {
+		tailwindCSS = {
+			-- Neovim sends the filetype as the language; Tailwind only
+			-- knows Angular templates as plain HTML.
+			includeLanguages = { htmlangular = "html" },
+		},
+	},
 }
