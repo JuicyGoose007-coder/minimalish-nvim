@@ -9,7 +9,8 @@
 
 local RETRIES, DELAY_MS = 20, 250 -- wait up to 5s for ts_ls to start
 
--- Most commands send { file = ... }; a few send the file name first.
+-- Most commands send { file = ... } or the file name first;
+-- resolveAutoImportCompletionEntry nests it inside its completion data.
 local function request_file(payload)
 	if type(payload) ~= "table" then
 		return nil
@@ -17,17 +18,18 @@ local function request_file(payload)
 	if type(payload.file) == "string" then
 		return payload.file
 	end
-	if type(payload[1]) == "string" then
-		return payload[1]
+	local first = payload[1]
+	if type(first) == "string" then
+		return first
+	end
+	if type(first) == "table" and type(first.__vue__autoImportSuggestions) == "table" then
+		return first.__vue__autoImportSuggestions.fileName
 	end
 end
 
 -- The ts_ls attached to the file's buffer, else the one whose root holds
 -- the file (deepest root wins). Returns the client and a buffer it owns.
 local function ts_client_for(file)
-	if not file then
-		return nil
-	end
 	local buf = vim.fn.bufnr(file)
 	if buf ~= -1 then
 		local ts = vim.lsp.get_clients({ bufnr = buf, name = "ts_ls" })[1]
@@ -48,9 +50,30 @@ local function ts_client_for(file)
 	end
 end
 
+-- No file in the request: vue_ls runs one client per project, so the
+-- ts_ls attached to one of its own buffers belongs to the same project.
+local function ts_client_for_vue(client)
+	for buf in pairs(client.attached_buffers) do
+		local ts = vim.lsp.get_clients({ bufnr = buf, name = "ts_ls" })[1]
+		if ts then
+			return ts, buf
+		end
+	end
+end
+
 local function forward(client, id, command, payload, tries)
+	-- vue_ls stopped while this request was waiting: nobody to answer.
+	if client:is_stopped() then
+		return
+	end
+
 	local file = request_file(payload)
-	local ts, buf = ts_client_for(file)
+	local ts, buf
+	if file then
+		ts, buf = ts_client_for(file)
+	else
+		ts, buf = ts_client_for_vue(client)
+	end
 	if not ts then
 		if tries < RETRIES then
 			vim.defer_fn(function()
