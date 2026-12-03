@@ -1,7 +1,6 @@
 require("blink.cmp").setup({
 	-- "default" keeps <C-y> to accept and <C-n>/<C-p> to navigate, which is
-	-- what the native completion used -- no <CR> map, so mini.pairs (M4)
-	-- never conflicts.
+	-- what the native completion used
 	keymap = {
 		preset = "default",
 
@@ -9,6 +8,7 @@ require("blink.cmp").setup({
 		-- Works with the menu closed: select_and_accept is
 		-- gated on is_visible(), which counts ghost text.
 		["<C-e>"] = { "select_and_accept", "fallback" },
+		["<CR>"] = { "select_and_accept", "fallback" },
 		["<C-g>"] = { "cancel", "fallback" },
 	},
 
