@@ -152,12 +152,13 @@ Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 | `<leader>D`                                | delete to void                                                      |
 | `p` (visual)                               | paste without yanking the selection                                 |
 | `<Esc>`                                    | clear search highlight                                              |
-| `<leader>w` `q`                            | write, quit                                                         |
+| `<leader>w` `q`, `<C-s>` `<C-q>`           | write, quit                                                         |
 | `<leader>u` `R`                            | update plugins, restart                                             |
 | `<leader>n` `N`                            | notification history, dismiss                                       |
 
 Completion is blink.cmp on the `default` preset: `<C-n>`/`<C-p>` move, `<C-y>`
-accepts, `<C-e>` takes the ghost text, `<C-g>` cancels. `<Tab>`/`<S-Tab>` are
+accepts, `<C-e>` or `<CR>` takes the ghost text (`<CR>` falls back to a
+newline when nothing is shown), `<C-g>` cancels. `<Tab>`/`<S-Tab>` are
 left to tabout.nvim for jumping out of brackets and quotes. On the `:` command
 line the menu opens as you type; `/` and `?` search stay plain.
 
