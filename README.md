@@ -96,6 +96,8 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 | mini.hipatterns             | hex colors shown in their color                       |
 | nvim-ts-autotag             | auto-close and auto-rename HTML / JSX / Vue tags      |
 | gitsigns.nvim               | git hunk signs, stage, blame, diff                    |
+| zdiff.nvim                  | every changed file in one diff buffer                 |
+| remark.nvim                 | review comments on code, copied out for AI or GitHub  |
 | conform.nvim                | format-on-save (stylua, shfmt, prettier, etc.)        |
 | blink.cmp                   | completion engine, also for the `:` command line      |
 | which-key.nvim              | keymap popup on leader press                          |
@@ -137,6 +139,9 @@ Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 | `]c` `[c`                                  | next / prev hunk                                                    |
 | `<leader>hs` `hr` `hp` `hb` `hd`           | stage, reset, preview, blame, diff hunk                             |
 | `<leader>G`                                | lazygit                                                             |
+| `<leader>hz` `hm`                          | diff all changes / branch vs main (zdiff)                           |
+| `<leader>rc` `rf`                          | review comment on line or selection / file                          |
+| `<leader>re` `rx` `rl` `rv` `rd`           | review: edit, delete, list, view, copy all                          |
 | `gd`                                       | go to definition                                                    |
 | `grn` `gra` `grr` `gri` `gO`               | rename, code action, references, implementation, symbols (built in) |
 | `]]` `[[`                                  | next / prev reference                                               |
@@ -164,6 +169,10 @@ line the menu opens as you type; `/` and `?` search stay plain.
 
 `<C-h/j/k/l>` are used by vim-tmux-navigator for moving between Nvim splits
 and tmux panes.
+
+In the zdiff view, `<Tab>` expands or collapses a file, `<CR>` opens the
+source line, `R` refreshes and `q` closes. remark won't comment inside the
+diff, so `<CR>` to the file, comment, then `<C-o>` back.
 
 In the file explorer, `l` / `h` open and close folders, `a` adds a file (end
 with `/` for a folder), `r` renames, `d` deletes, `c` / `m` copy and move,

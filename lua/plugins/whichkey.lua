@@ -6,6 +6,7 @@ require("which-key").setup({
 		{ "<leader>h", group = "git hunk" },
 		{ "<leader>s", group = "search" },
 		{ "<leader>x", group = "diagnostics" },
+		{ "<leader>r", group = "replace/review" },
 	},
 })
 

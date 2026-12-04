@@ -29,7 +29,8 @@ local gh = function(x)
 end
 
 vim.pack.add({
-	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
+	-- { src = gh("catppuccin/nvim"), name = "catppuccin" },
+	{ src = gh("rose-pine/nvim"), name = "rose-pine" },
 	{
 		src = gh("nvim-treesitter/nvim-treesitter"),
 		version = "main",
@@ -56,6 +57,8 @@ vim.pack.add({
 	gh("rachartier/tiny-inline-diagnostic.nvim"),
 	gh("abecodes/tabout.nvim"),
 	gh("kevinhwang91/nvim-hlslens"),
+	gh("smnatale/remark.nvim"),
+	gh("martindur/zdiff.nvim"),
 	gh("akinsho/bufferline.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
 })
@@ -82,6 +85,8 @@ require("plugins.picker")
 require("plugins.tiny-inline-diagnostic")
 require("plugins.bufferline")
 require("plugins.lualine")
+require("plugins.remark")
+require("plugins.zdiff")
 
 -- Lsp
 require("lsp")
