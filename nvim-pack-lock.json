@@ -14,11 +14,15 @@
       "src": "https://github.com/catppuccin/nvim"
     },
     "conform.nvim": {
-      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "diffview.nvim": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
+    },
     "gitsigns.nvim": {
-      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
+      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "lazydev.nvim": {
@@ -50,7 +54,7 @@
       "src": "https://github.com/kevinhwang91/nvim-hlslens"
     },
     "nvim-treesitter": {
-      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -59,7 +63,7 @@
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
     "remark.nvim": {
-      "rev": "bd7ac308ee085b983f84b37c00554f37f751de64",
+      "rev": "dec3ff3913f28c8821da651858241403ec0a34b9",
       "src": "https://github.com/smnatale/remark.nvim"
     },
     "rose-pine": {
@@ -67,11 +71,11 @@
       "src": "https://github.com/rose-pine/nvim"
     },
     "sidekick.nvim": {
-      "rev": "3d80a47e6375f6d647c9695d3afea6fa1b3275df",
+      "rev": "eceeccc458b7ffc5fb90da431cfd8d7fa49e56e1",
       "src": "https://github.com/folke/sidekick.nvim"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tabout.nvim": {
@@ -83,7 +87,7 @@
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "tiny-inline-diagnostic.nvim": {
-      "rev": "6e8ced487784ddc1e2dabf58a379b3d84b333b16",
+      "rev": "02804864ff560cf99be11ba4e5a0a7ef62f8593b",
       "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
     },
     "vim-tmux-navigator": {

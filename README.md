@@ -140,6 +140,10 @@ Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 | `<leader>hs` `hr` `hp` `hb` `hd`           | stage, reset, preview, blame, diff hunk                             |
 | `<leader>G`                                | lazygit                                                             |
 | `<leader>hz` `hm`                          | diff all changes / branch vs main (zdiff)                           |
+| `<leader>hv` `hV`                          | side-by-side diff: working tree / branch vs main (diffview, `q` closes) |
+| `<leader>hf` `hF`                          | file history: current file / whole repo                             |
+| `<leader>do` `dc` `df`                     | no-git side-by-side diff: unsaved vs disk / clipboard / another file |
+| `<leader>dw` `dq` `dd`                     | toggle diff on window, close diff, `:DiffTool` two dirs             |
 | `<leader>rc` `rf`                          | review comment on line or selection / file                          |
 | `<leader>re` `rx` `rl` `rv` `rd`           | review: edit, delete, list, view, copy all                          |
 | `gd`                                       | go to definition                                                    |

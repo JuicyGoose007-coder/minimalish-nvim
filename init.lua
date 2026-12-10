@@ -59,6 +59,7 @@ vim.pack.add({
 	gh("kevinhwang91/nvim-hlslens"),
 	gh("smnatale/remark.nvim"),
 	gh("martindur/zdiff.nvim"),
+	gh("sindrets/diffview.nvim"),
 	gh("akinsho/bufferline.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
 })
@@ -87,6 +88,8 @@ require("plugins.bufferline")
 require("plugins.lualine")
 require("plugins.remark")
 require("plugins.zdiff")
+require("plugins.diffview")
+require("plugins.difftool")
 
 -- Lsp
 require("lsp")
