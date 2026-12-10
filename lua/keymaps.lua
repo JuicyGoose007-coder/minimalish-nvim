@@ -43,13 +43,36 @@ local function open_uri(uri)
 	return err
 end
 
+-- Web pages go to Chrome rather than the system default (Firefox).
+-- Not waited on like open_uri: a cold-started Chrome keeps running, and
+-- wait() would time out and kill it.
+local chrome = vim.fn.exepath("google-chrome-stable")
+if chrome == "" then
+	chrome = vim.fn.exepath("google-chrome")
+end
+
+local function open_in_chrome(uri)
+	if chrome == "" then
+		return open_uri(uri)
+	end
+	local ok, err = pcall(vim.system, { chrome, uri }, { detach = true })
+	return not ok and err or nil
+end
+
 -- Nvim's gx falls back to the filename under the cursor and hands it to
 -- xdg-open, which has no handler here and forks a headless nvim that
 -- never exits. Local paths open in this editor instead.
 vim.keymap.set("n", "gx", function()
 	for _, target in ipairs(require("vim.ui")._get_urls()) do
 		if target:match("^%a[%w+.-]*:") then
-			local err = open_uri(target)
+			-- Not `a and b or c`: open_in_chrome returns nil on success,
+			-- which would fall through and open the URL a second time.
+			local err
+			if target:match("^https?:") then
+				err = open_in_chrome(target)
+			else
+				err = open_uri(target)
+			end
 			if err then
 				vim.notify(err, vim.log.levels.ERROR)
 			end
@@ -63,6 +86,22 @@ vim.keymap.set("n", "gx", function()
 		end
 	end
 end, { silent = true, desc = "Open URL, or file under cursor" })
+
+-- Preview the current file (an HTML page, say) in Chrome.
+vim.keymap.set("n", "<leader>o", function()
+	local path = vim.api.nvim_buf_get_name(0)
+	if path == "" or not vim.uv.fs_stat(path) then
+		vim.notify("Buffer has no file on disk", vim.log.levels.WARN)
+		return
+	end
+	if vim.bo.modified then
+		vim.cmd.write()
+	end
+	local err = open_in_chrome(vim.uri_from_fname(path))
+	if err then
+		vim.notify(err, vim.log.levels.ERROR)
+	end
+end, { silent = true, desc = "Open file in Chrome" })
 
 -- tmux and vim-tmux-navigator share <C-h/j/k/l> for moving across
 -- panes and Neovim splits.
