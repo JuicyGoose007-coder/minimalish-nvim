@@ -1,4 +1,7 @@
-require("sidekick").setup({ nes = { enabled = false } })
+require("sidekick").setup({
+	nes = { enabled = false },
+	cli = { mux = { enabled = true } },
+})
 
 local cli = require("sidekick.cli")
 vim.keymap.set("n", "<leader>aa", function()
