@@ -1,14 +1,14 @@
 -- Write and quit
-vim.keymap.set("n", "<leader>w", ":w<cr>", { silent = true, desc = "Write" })
-vim.keymap.set("n", "<C-s>", ":w<cr>", { silent = true, desc = "Write" })
-vim.keymap.set("n", "<leader>q", ":q<cr>", { silent = true, desc = "Quit" })
-vim.keymap.set("n", "<C-q>", ":q<cr>", { silent = true, desc = "Quit" })
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { silent = true, desc = "Write" })
+vim.keymap.set("n", "<C-s>", "<cmd>w<cr>", { silent = true, desc = "Write" })
+vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { silent = true, desc = "Quit" })
+vim.keymap.set("n", "<C-q>", "<cmd>q<cr>", { silent = true, desc = "Quit" })
 
 -- Redo
 vim.keymap.set("n", "U", "<c-r>", { silent = true, desc = "Redo" })
 
 -- Restart
-vim.keymap.set("n", "<leader>R", ":restart<cr>", { silent = true, desc = "Restart" })
+vim.keymap.set("n", "<leader>R", "<cmd>restart<cr>", { silent = true, desc = "Restart" })
 
 -- Pack update
 vim.keymap.set("n", "<leader>u", function()
@@ -102,9 +102,6 @@ vim.keymap.set("n", "<leader>o", function()
 		vim.notify(err, vim.log.levels.ERROR)
 	end
 end, { silent = true, desc = "Open file in Chrome" })
-
--- tmux and vim-tmux-navigator share <C-h/j/k/l> for moving across
--- panes and Neovim splits.
 
 -- Deletes feed the system clipboard now that clipboard=unnamedplus,
 -- so keep an explicit way to throw text away instead.

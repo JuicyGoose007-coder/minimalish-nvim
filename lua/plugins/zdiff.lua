@@ -5,6 +5,7 @@ vim.keymap.set("n", "<leader>hm", "<Cmd>Zdiff main<CR>", { desc = "Diff branch v
 -- Keys inside the diff view only. remark refuses to comment in this
 -- buffer, so <CR> to the real line first, then <C-o> back.
 vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("zdiff_keymaps", { clear = true }),
 	pattern = "zdiff",
 	callback = function(ev)
 		local map = function(lhs, rhs, desc)

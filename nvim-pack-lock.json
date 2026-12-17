@@ -45,10 +45,6 @@
       "rev": "e6d8f658523db39d06c04dc07e0bc4c872d29dee",
       "src": "https://github.com/nvim-mini/mini.visits"
     },
-    "minuet-ai.nvim": {
-      "rev": "cf9364bf6ad6168d21227d15ca2d6dd578895eec",
-      "src": "https://github.com/milanglacier/minuet-ai.nvim"
-    },
     "nvim-hlslens": {
       "rev": "be2d7b2be01860b5445a007ff2bc72b29896db6b",
       "src": "https://github.com/kevinhwang91/nvim-hlslens"
@@ -61,10 +57,6 @@
     "nvim-ts-autotag": {
       "rev": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
       "src": "https://github.com/windwp/nvim-ts-autotag"
-    },
-    "plenary.nvim": {
-      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
-      "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "remark.nvim": {
       "rev": "dec3ff3913f28c8821da651858241403ec0a34b9",
@@ -87,7 +79,7 @@
       "src": "https://github.com/abecodes/tabout.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "b6ed33cd5ad1cf862608fce0bba7af7be6430c0c",
+      "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "tiny-inline-diagnostic.nvim": {

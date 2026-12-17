@@ -5,12 +5,12 @@ vim.g.maplocalleader = " "
 -- Core Nvim configuration
 require("options")
 require("ui")
--- require("statusline")
 require("autocmds")
 require("keymaps")
 
 -- Install
 vim.api.nvim_create_autocmd("PackChanged", {
+	group = vim.api.nvim_create_augroup("treesitter_update", { clear = true }),
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
 
@@ -29,7 +29,6 @@ local gh = function(x)
 end
 
 vim.pack.add({
-	-- { src = gh("catppuccin/nvim"), name = "catppuccin" },
 	{ src = gh("rose-pine/nvim"), name = "rose-pine" },
 	{
 		src = gh("nvim-treesitter/nvim-treesitter"),
@@ -50,9 +49,9 @@ vim.pack.add({
 	gh("folke/which-key.nvim"),
 	gh("folke/lazydev.nvim"),
 	gh("folke/snacks.nvim"),
-	gh("christoomey/vim-tmux-navigator"),
 	-- Default mappings are <C-h/j/k/l>, which is what ~/.config/tmux/tmux.conf
 	-- hands over when the pane's foreground command is nvim.
+	gh("christoomey/vim-tmux-navigator"),
 	gh("rachartier/tiny-cmdline.nvim"),
 	gh("rachartier/tiny-inline-diagnostic.nvim"),
 	gh("abecodes/tabout.nvim"),

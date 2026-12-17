@@ -88,7 +88,7 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 
 | Plugin                      |                                                       |
 | --------------------------- | ----------------------------------------------------- |
-| catppuccin                  | colorscheme (mocha)                                   |
+| rose-pine                   | colorscheme                                           |
 | nvim-treesitter             | syntax highlighting and code parsing                  |
 | mini.icons                  | file and language icons                               |
 | mini.pairs                  | auto-close brackets and quotes                        |
@@ -97,6 +97,7 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 | nvim-ts-autotag             | auto-close and auto-rename HTML / JSX / Vue tags      |
 | gitsigns.nvim               | git hunk signs, stage, blame, diff                    |
 | zdiff.nvim                  | every changed file in one diff buffer                 |
+| diffview.nvim               | side-by-side Git diffs and file history               |
 | remark.nvim                 | review comments on code, copied out for AI or GitHub  |
 | conform.nvim                | format-on-save (stylua, shfmt, prettier, etc.)        |
 | blink.cmp                   | completion engine, also for the `:` command line      |
@@ -117,10 +118,11 @@ Built in instead of a plugin: undo tree (`nvim.undotree`), diagnostics lists
 
 ## Keymaps
 
-Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
+Leader is `<Space>`.
 
 | Key                                        |                                                                     |
 | ------------------------------------------ | ------------------------------------------------------------------- |
+| `<leader>?`                                | list buffer-local keymaps                                           |
 | `<leader>f`                                | find files                                                          |
 | `<leader>g`                                | live grep                                                           |
 | `<leader>*`                                | grep word under cursor                                              |
@@ -132,6 +134,7 @@ Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 | `<leader>e`                                | file explorer                                                       |
 | `<C-Space>j`                               | toggle terminal                                                     |
 | `gx`                                       | open URL, or file under cursor                                      |
+| `<leader>o`                                | open current file in Chrome                                         |
 | `<leader>1-4`                              | jump to pinned slot                                                 |
 | `<leader>v1-4`                             | pin file to slot                                                    |
 | `<leader>vd`                               | unpin current file                                                  |
@@ -160,7 +163,7 @@ Leader is `<Space>`. `<leader>?` lists the current buffer's keys.
 | `<leader>rw`                               | replace word under cursor                                           |
 | `<leader>D`                                | delete to void                                                      |
 | `p` (visual)                               | paste without yanking the selection                                 |
-| `<Esc>`                                    | clear search highlight                                              |
+| `<Esc>`                                    | clear search highlight and multicursors                             |
 | `<leader>w` `q`, `<C-s>` `<C-q>`           | write, quit                                                         |
 | `<leader>u` `R`                            | update plugins, restart                                             |
 | `<leader>n` `N`                            | notification history, dismiss                                       |

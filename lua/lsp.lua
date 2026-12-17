@@ -35,6 +35,7 @@ vim.diagnostic.config({
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("lsp_actions", { clear = true }),
 	desc = "LSP actions",
 	callback = function(event)
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, {

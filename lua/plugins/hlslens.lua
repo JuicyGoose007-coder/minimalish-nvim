@@ -5,7 +5,7 @@ local map = function(lhs, rhs, desc)
 end
 
 -- The count has to go through execute so 3n still means three matches.
--- zzzv is the centring these keys used to get from keymaps.lua.
+-- zzzv centres the match and opens any folds hiding it.
 map("n", [[<Cmd>execute('normal! ' .. v:count1 .. 'nzzzv')<CR><Cmd>lua require('hlslens').start()<CR>]], "Next match")
 map("N", [[<Cmd>execute('normal! ' .. v:count1 .. 'Nzzzv')<CR><Cmd>lua require('hlslens').start()<CR>]], "Prev match")
 

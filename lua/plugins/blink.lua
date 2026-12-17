@@ -11,21 +11,11 @@ require("blink.cmp").setup({
 		["<CR>"] = { "select_and_accept", "fallback" },
 		["<Right>"] = { "select_and_accept", "fallback" },
 		["<C-g>"] = { "cancel", "fallback" },
-		--
-
-		-- Ask for an AI suggestion by hand
-		["<A-y>"] = {
-			function(cmp)
-				cmp.show({ providers = { "minuet" } })
-			end,
-		},
 	},
 
 	appearance = { nerd_font_variant = "mono" },
 
 	completion = {
-		-- Don't hit the model every time insert mode starts
-		trigger = { prefetch_on_insert = false },
 		documentation = { auto_show = true, auto_show_delay_ms = 200 },
 		menu = { border = "rounded" },
 		-- zsh-autosuggestions-style inline preview.
@@ -57,20 +47,6 @@ require("blink.cmp").setup({
 	},
 
 	signature = { enabled = true, window = { border = "rounded" } },
-
-	-- The multi-source merging that native completion could not do.
-	sources = {
-		default = { "lsp", "path", "snippets", "buffer", "minuet" },
-		providers = {
-			minuet = {
-				name = "minuet",
-				module = "minuet.blink",
-				async = true, -- show LSP items now, merge the AI item when it arrives
-				timeout_ms = 3000,
-				score_offset = 50, -- puts the AI item at the top
-			},
-		},
-	},
 
 	fuzzy = { implementation = "prefer_rust_with_warning" },
 })

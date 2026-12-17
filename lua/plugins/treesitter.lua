@@ -37,6 +37,7 @@ local ie = "v:lua.require'nvim-treesitter'.indentexpr()"
 -- aliases this early, so sh and typescriptreact would be dropped.
 -- start() fails harmlessly when a filetype has no parser.
 vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
 	callback = function(args)
 		if pcall(vim.treesitter.start, args.buf) then
 			vim.bo[args.buf].indentexpr = ie

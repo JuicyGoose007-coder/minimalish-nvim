@@ -1,7 +1,6 @@
 -- Highlight the affected region on yank
 vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
-	pattern = "*",
 	desc = "highlight region on yank",
 	callback = function()
 		vim.hl.hl_op({ timeout = 200 })
@@ -27,6 +26,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Restore cursor to file position in previous editing session
 vim.api.nvim_create_autocmd("BufReadPost", {
+	group = vim.api.nvim_create_augroup("restore_cursor", { clear = true }),
 	callback = function(args)
 		-- Commit buffers are new each time; the mark is stale.
 		local ft = vim.bo[args.buf].filetype

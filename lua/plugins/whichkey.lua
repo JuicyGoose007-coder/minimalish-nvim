@@ -3,9 +3,11 @@ require("which-key").setup({
 	delay = 0,
 	spec = {
 		{ "<leader>a", group = "ai" },
+		{ "<leader>b", group = "buffers" },
 		{ "<leader>d", group = "diff" },
 		{ "<leader>h", group = "git hunk" },
 		{ "<leader>s", group = "search" },
+		{ "<leader>v", group = "visits/pins" },
 		{ "<leader>x", group = "diagnostics" },
 		{ "<leader>r", group = "replace/review" },
 	},

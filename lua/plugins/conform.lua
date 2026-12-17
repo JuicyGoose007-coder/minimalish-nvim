@@ -20,8 +20,6 @@ require("conform").setup({
 		yaml = prettier,
 	},
 
-	-- Unlike the old hand-rolled formatting.lua, a missing formatter is
-	-- reported instead of silently leaving the buffer untouched.
 	format_on_save = function(bufnr)
 		if vim.b[bufnr].disable_autoformat then
 			return
