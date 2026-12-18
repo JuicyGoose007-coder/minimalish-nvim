@@ -145,9 +145,10 @@ vim.keymap.set(
 	{ silent = true, desc = "Move selection up" }
 )
 
--- Quicker than the builtin ]b/[b, which stay available.
-vim.keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { silent = true, desc = "Prev buffer" })
+-- Alternate buffer
+vim.keymap.set("n", "<leader>bb", "<cmd>buffer #<cr>", { silent = true, desc = "Last buffer" })
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { silent = true, desc = "Next buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { silent = true, desc = "Prev buffer" })
 
 -- Close buffers
 vim.keymap.set("n", "<leader>bd", function()
@@ -157,8 +158,15 @@ vim.keymap.set("n", "<leader>bo", function()
 	Snacks.bufdelete.other()
 end, { desc = "Delete other buffer" })
 
--- c_CTRL-R_CTRL-W pulls in the word under the cursor, so no feedkeys
--- dance. Lands on the cmdline with the cursor between the slashes.
+-- Leave the command line open for editing. In Visual mode, ":" supplies '<,'>.
+vim.keymap.set("n", "<leader>rs", ":%s///gI<Left><Left><Left><Left>", { desc = "Substitute in buffer" })
+vim.keymap.set("x", "<leader>rs", ":s///gI<Left><Left><Left><Left>", { desc = "Substitute on selected lines" })
+
+-- CTRL-R CTRL-W fills in the word under the cursor. Start in the replacement field.
 vim.keymap.set("n", "<leader>rw", ":%s/\\<<C-r><C-w>\\>//gI<Left><Left><Left>", {
 	desc = "Replace word under cursor",
 })
+
+-- Splits
+vim.keymap.set("n", "<leader>|b", ":split ", { desc = "Split buffer" })
+vim.keymap.set("n", "<leader>|v", ":vsplit ", { desc = "VSplit buffer" })

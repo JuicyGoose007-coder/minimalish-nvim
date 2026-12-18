@@ -36,7 +36,6 @@ vim.pack.add({
 	},
 	gh("nvim-mini/mini.icons"),
 	gh("nvim-mini/mini.pairs"),
-	gh("nvim-mini/mini.visits"),
 	gh("nvim-mini/mini.hipatterns"),
 	gh("windwp/nvim-ts-autotag"),
 	gh("lewis6991/gitsigns.nvim"),
@@ -61,6 +60,11 @@ vim.pack.add({
 	gh("sindrets/diffview.nvim"),
 	gh("akinsho/bufferline.nvim"),
 	gh("nvim-lualine/lualine.nvim"),
+	gh("nvim-lua/plenary.nvim"),
+	{
+		src = gh("ThePrimeagen/harpoon"),
+		version = "harpoon2",
+	},
 })
 
 -- Plugins
@@ -71,7 +75,6 @@ require("plugins.treesitter")
 require("plugins.autotag")
 require("plugins.hipatterns")
 require("plugins.sidekick")
-require("plugins.visits")
 require("plugins.gitsigns")
 require("plugins.conform")
 require("plugins.blink")
@@ -89,6 +92,7 @@ require("plugins.remark")
 require("plugins.zdiff")
 require("plugins.diffview")
 require("plugins.difftool")
+require("plugins.harpoon")
 
 -- Lsp
 require("lsp")

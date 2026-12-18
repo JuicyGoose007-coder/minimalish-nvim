@@ -92,7 +92,7 @@ First launch clones the plugins and builds treesitter parsers. Restart after.
 | nvim-treesitter             | syntax highlighting and code parsing                  |
 | mini.icons                  | file and language icons                               |
 | mini.pairs                  | auto-close brackets and quotes                        |
-| mini.visits                 | harpoon-style file pinning and frecency               |
+| Harpoon 2                   | pin files and jump directly between them              |
 | mini.hipatterns             | hex colors shown in their color                       |
 | nvim-ts-autotag             | auto-close and auto-rename HTML / JSX / Vue tags      |
 | gitsigns.nvim               | git hunk signs, stage, blame, diff                    |
@@ -135,10 +135,10 @@ Leader is `<Space>`.
 | `<C-Space>j`                               | toggle terminal                                                     |
 | `gx`                                       | open URL, or file under cursor                                      |
 | `<leader>o`                                | open current file in Chrome                                         |
-| `<leader>1-4`                              | jump to pinned slot                                                 |
-| `<leader>v1-4`                             | pin file to slot                                                    |
-| `<leader>vd`                               | unpin current file                                                  |
-| `<leader>vv` `vV`                          | visited files (project / everywhere)                                |
+| `<leader>va`                               | pin current file                                                    |
+| `<leader>vv`                               | toggle Harpoon menu                                                 |
+| `<leader>v1`–`<leader>v4`                  | jump to pinned slot                                                 |
+| `<leader>vp` / `<leader>vn`                | previous / next pinned file                                         |
 | `]c` `[c`                                  | next / prev hunk                                                    |
 | `<leader>hs` `hr` `hp` `hb` `hd`           | stage, reset, preview, blame, diff hunk                             |
 | `<leader>G`                                | lazygit                                                             |
@@ -159,8 +159,9 @@ Leader is `<Space>`.
 | `U` / `<leader>U`                          | redo / undo tree                                                    |
 | `<A-j>` `<A-k>`                            | move line or selection                                              |
 | `<S-h>` `<S-l>`                            | prev / next buffer                                                  |
-| `<leader>bd` `bo`                          | delete buffer, delete other buffers                                 |
-| `<leader>rw`                               | replace word under cursor                                           |
+| `<leader>bb` `bd` `bo`                     | last buffer, delete buffer, delete other buffers                    |
+| `<leader>rw` `rs`                          | replace word under cursor, substitute in buffer / selection         |
+| `<leader>\|b` `\|v`                        | horizontal / vertical split (type a file name)                      |
 | `<leader>D`                                | delete to void                                                      |
 | `p` (visual)                               | paste without yanking the selection                                 |
 | `<Esc>`                                    | clear search highlight and multicursors                             |

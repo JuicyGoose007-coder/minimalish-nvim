@@ -7,10 +7,12 @@ require("which-key").setup({
 		{ "<leader>d", group = "diff" },
 		{ "<leader>h", group = "git hunk" },
 		{ "<leader>s", group = "search" },
-		{ "<leader>v", group = "visits/pins" },
+		{ "<leader>v", group = "Harpoon" },
 		{ "<leader>x", group = "diagnostics" },
 		{ "<leader>r", group = "replace/review" },
+		{ "<leader>|", group = "splits" },
 	},
+	icons = { keys = { Bar = "|" } },
 })
 
 -- Only what is local to this buffer: gitsigns' hunk
