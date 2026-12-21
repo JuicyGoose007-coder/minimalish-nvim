@@ -170,3 +170,14 @@ vim.keymap.set("n", "<leader>rw", ":%s/\\<<C-r><C-w>\\>//gI<Left><Left><Left>", 
 -- Splits
 vim.keymap.set("n", "<leader>|b", ":split ", { desc = "Split buffer" })
 vim.keymap.set("n", "<leader>|v", ":vsplit ", { desc = "VSplit buffer" })
+
+-- Yazi no plugin
+vim.keymap.set("n", "<leader>y", function()
+	require("yazi").open()
+end, { desc = "Yazi" })
+
+-- Spell check
+vim.keymap.set("n", "<leader>S", function()
+	vim.wo.spell = not vim.wo.spell
+	vim.notify("Spell " .. (vim.wo.spell and "on" or "off"))
+end, { desc = "Toggle spell" })
